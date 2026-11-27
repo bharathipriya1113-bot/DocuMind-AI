@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind AI | Smart Document Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+                <h2>DocuMind<span> AI</span></h2>
+                <small>INTELLIGENT DOCUMENTS</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-border-all"></i>
+                Dashboard
+            </a>
+
+            <a href="#documents" class="nav-link">
+                <i class="fa-regular fa-folder-open"></i>
+                My Documents
+            </a>
+
+            <a href="#assistant" class="nav-link">
+                <i class="fa-regular fa-comments"></i>
+                AI Assistant
+            </a>
+        </nav>
+
+        <div class="sidebar-label">TOOLS</div>
+
+        <nav class="sidebar-nav">
+            <a href="#assistant" class="nav-link">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI Workspace
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <i class="fa-solid fa-sparkles"></i>
+                <h4>Your AI Workspace</h4>
+                <p>Understand documents faster with AI-powered assistance.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">DM</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <small>Personal Account</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="status-indicator">
+                    <span></span> AI Assistant
+                </span>
+
+                <button class="icon-button" type="button" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="top-avatar">DM</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-section" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">YOUR INTELLIGENT WORKSPACE</span>
+
+                    <h1>Think smarter with your documents.</h1>
+
+                    <p>
+                        Upload your documents, explore their content,
+                        and get instant AI-powered insights.
+                    </p>
+
+                    <a href="#documents" class="primary-button">
+                        <i class="fa-solid fa-plus"></i>
+                        Upload Document
+                    </a>
+                </div>
+
+                <div class="banner-illustration">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <div class="floating-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-regular fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <p>Total Documents</p>
+                        <h2 id="documentCount">0</h2>
+                        <small>Your document workspace</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <p>Questions Asked</p>
+                        <h2 id="questionCount">0</h2>
+                        <small>AI conversations</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <p>AI Workspace</p>
+                        <h2>Ready</h2>
+                        <small>Upload a PDF to begin</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DOCUMENT SECTION -->
+            <section class="content-card" id="documents">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-tag">DOCUMENT MANAGEMENT</span>
+                        <h2>Upload your documents</h2>
+                        <p>Start by adding a PDF to your workspace.</p>
+                    </div>
+
+                    <i class="fa-solid fa-cloud-arrow-up heading-icon"></i>
+                </div>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                    </div>
+
+                    <h3>Drop your PDF here</h3>
+
+                    <p>Choose a PDF file from your computer to get started.</p>
+
+                    <input
+                        type="file"
+                        id="pdfFile"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <button class="primary-button" onclick="uploadPDF()">
+                        <i class="fa-solid fa-upload"></i>
+                        Upload PDF
+                    </button>
+
+                    <p class="upload-limit">PDF files only · Maximum size 16 MB</p>
+
+                    <p id="uploadStatus" class="upload-status"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- AI ASSISTANT -->
+            <section class="content-card assistant-card" id="assistant">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-tag">AI POWERED ANALYSIS</span>
+                        <h2>Document Assistant</h2>
+                        <p>Ask questions and understand your uploaded PDF.</p>
+                    </div>
+
+                    <div class="assistant-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        AI Online
+                    </div>
+                </div>
+
+
+                <div class="chat-container">
+
+                    <div class="chat-header">
+                        <div class="chat-bot-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+
+                        <div>
+                            <h4>DocuMind Assistant</h4>
+                            <small>Your personal document AI</small>
+                        </div>
+                    </div>
+
+
+                    <div id="chatArea" class="chat-area">
+
+                        <div class="welcome-message">
+                            <div class="welcome-icon">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+
+                            <h3>How can I help you today?</h3>
+
+                            <p>Upload a PDF and ask anything about its content.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-input-area">
+
+                        <input
+                            type="text"
+                            id="questionInput"
+                            placeholder="Ask a question about your document..."
+                            autocomplete="off"
+                        >
+
+                        <button onclick="askQuestion()" class="send-button">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </div>
+
+                    <p class="chat-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        AI responses should be verified against the original document.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 DocuMind AI. Intelligent Document Assistance.</p>
+            <p>Built with Python, Flask and Gemini AI</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
